@@ -349,6 +349,9 @@ html[lang="hu"] #about .portrait .scribble::before{content:"\201E";position:rela
 #research .analyses .pubs{border-top:none}
 #research .analyses .ttl{grid-column:2 / -1}
 @media (max-width:880px){#research .analyses .ttl{grid-column:1 / -1}}
+/* a piece published elsewhere (the Portfolio op-ed) names its venue in the meta column */
+#research .analyses .op .ttl{grid-column:2}
+@media (max-width:880px){#research .analyses .op .ttl, #research .analyses .op .meta{grid-column:1 / -1}}
 /* folded rows: no second top line under the fold row; in the analyses the fold row starts in the title column */
 #research details.more .pubs{border-top:none}
 #research .analyses details.more > summary{padding-left:120px}
