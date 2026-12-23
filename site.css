@@ -200,6 +200,8 @@ blockquote{font:400 clamp(32px,3.35vw,54px)/1.1 var(--voice);text-wrap:pretty}
 .light+.light{margin-top:-1px} /* no dark hairline between two light parts when heights are fractions */
 .band.light+.band.light{padding-top:1px}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:26px clamp(32px,6vw,100px);align-items:start}
+.side p{margin-top:18px;max-width:32ch;color:var(--soft)}
+.side .btn{margin-top:22px}
 .split+.split{margin-top:clamp(56px,6vw,96px)}
 .split h2{font-size:clamp(36px,3.9vw,62px);line-height:.98;max-width:9em}
 .split:nth-child(1)>.q{color:var(--blue)}.split:nth-child(2)>.q{color:var(--azure)}.split:nth-child(3)>.q{color:var(--petrol)}
@@ -358,7 +360,7 @@ blockquote{font:400 clamp(32px,3.35vw,54px)/1.1 var(--voice);text-wrap:pretty}
 /* wide screens */
 @media(min-width:1080px){
   /* the section's name stays in sight beside its long list */
-  .split>h2{position:sticky;top:40px}
+  .split>h2,.split>.side{position:sticky;top:40px}
   .training .mast{height:clamp(590px,44vw,min(820px,86svh))}
   .training .mast h1{font-size:min(6.6vw,12svh,112px)}
   .speaking .results figure{height:calc(100% - 190px);aspect-ratio:auto}

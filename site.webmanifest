@@ -1,0 +1,11 @@
+{
+  "name": "Kovács Marcell",
+  "short_name": "Marcell",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#090a20",
+  "background_color": "#090a20",
+  "display": "browser"
+}
