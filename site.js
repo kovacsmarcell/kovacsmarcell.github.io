@@ -52,6 +52,13 @@
     }, { threshold: .7 });
     for (const f of document.querySelectorAll('.frame')) near.observe(f);
   }
+  /* on phones the top line stays: clear over the opening picture, dark below it */
+  const bar = document.querySelector('.bar');
+  if (document.getElementById('menu').showPopover) {
+    const down = () => bar.classList.toggle('down', scrollY > 24);
+    bar.classList.add('stay'); down();
+    addEventListener('scroll', down, { passive: true });
+  }
   /* the phone menu closes when a link in it is followed to a place on the same page */
   document.getElementById('menu').addEventListener('click', e => {
     if (e.currentTarget.hidePopover && e.target.closest('a') && e.currentTarget.matches(':popover-open')) e.currentTarget.hidePopover();

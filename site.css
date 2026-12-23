@@ -273,7 +273,19 @@ blockquote{font:400 clamp(32px,3.35vw,54px)/1.1 var(--voice);text-wrap:pretty}
 @media(max-width:1079px){
   .bar{padding:8px var(--m)}
   .bar::before{height:90px}
-  .menu{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-left:-2px;padding:0 2px;border:0;background:none;color:inherit;font:600 17px/1 Archivo,sans-serif;cursor:pointer}
+  /* name, language, and the menu at the right edge, where the thumb is */
+  .bar{column-gap:14px}
+  .bar .who{margin-right:auto}
+  .lang{order:1;margin:0}
+  .bar nav{order:2}
+  .speaking .bar::before{background:linear-gradient(rgb(9 10 32/.9),rgb(9 10 32/.6) 55%,rgb(9 10 32/0))}
+  .menu{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 30px 0 2px;border:0;background:none;color:inherit;font:600 17px/1 Archivo,sans-serif;cursor:pointer}
+  /* two lines beside the word; they cross while the menu is open */
+  .menu::before,.menu::after{content:"";position:absolute;right:0;top:calc(50% - 1px);width:20px;height:2.5px;border-radius:2px;background:currentColor;transform:translateY(-3.5px);transition:transform .2s}
+  .menu::after{transform:translateY(3.5px)}
+  .bar:has(#menu:popover-open) .menu::before{transform:rotate(45deg)}
+  .bar:has(#menu:popover-open) .menu::after{transform:rotate(-45deg)}
+  #menu::backdrop{inset:60px 0 0;background:rgb(9 10 32/.55)}
   .bar ul{display:none}
   .bar ul:popover-open{display:grid;gap:0;position:fixed;inset:60px 12px auto;padding:12px 20px 16px;background:var(--paper);color:var(--ink);max-height:calc(100dvh - 72px);overflow:auto}
   .bar ul a{min-height:54px;width:100%;font:750 32px/1 Archivo,sans-serif;font-stretch:66%}
@@ -397,7 +409,7 @@ blockquote{font:400 clamp(32px,3.35vw,54px)/1.1 var(--voice);text-wrap:pretty}
   .mast .btn{padding:0 18px}
 }
 @media(max-width:699px){.cut img{transform-origin:88% 57%}}
-@media(max-width:359px){.bar{column-gap:12px}.bar .who{white-space:nowrap;font-size:21px}.off{display:none}.way{margin-left:-156%}.stop{font-size:13px}}
+@media(max-width:359px){.bar{column-gap:8px}.menu{width:44px;padding:0;font-size:0}.menu::before,.menu::after{right:12px}.bar .who{white-space:nowrap;font-size:21px}.off{display:none}.way{margin-left:-156%}.stop{font-size:13px}}
 /* years stand at the right edge in every list, on phones too */
 .less{gap:22px 56px}
 .less li{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
@@ -427,6 +439,15 @@ blockquote{font:400 clamp(32px,3.35vw,54px)/1.1 var(--voice);text-wrap:pretty}
   .pick:not(.ask)>li,.less>li{display:grid;grid-template-rows:subgrid;grid-row:span 2}
   .pick:not(.ask)>li:nth-child(n+3){margin-top:34px}
   .less>li:nth-child(n+3){margin-top:22px}
+}
+/* phones and upright tablets: the top line stays at hand on the way down (site.js adds .stay, and .down below the top) */
+@media(max-width:1079px) and (min-height:500px){
+  html:has(.stay){scroll-padding-top:76px}
+  .bar.stay{position:fixed;z-index:5;transition:background-color .2s,box-shadow .2s}
+  .bar.stay.down{padding-block:6px;background:var(--night);box-shadow:0 1px 0 rgb(191 208 255/.2)}
+  .bar.stay.down::before{content:none}
+  .bar.stay.down #menu:popover-open{top:56px}
+  .bar.stay.down #menu::backdrop{top:56px}
 }
 /* after a click on a mail button: the address itself, for those whose computer has no mail program */
 .letter{position:fixed;inset:auto 24px 24px auto;width:min(480px,calc(100vw - 24px));margin:0;padding:22px 24px 14px;border:0;border-top:5px solid var(--yellow);border-radius:3px;background:var(--paper);color:var(--ink);box-shadow:0 14px 50px rgb(9 10 32/.42)}
