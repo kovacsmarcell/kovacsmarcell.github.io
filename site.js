@@ -1,4 +1,13 @@
 {
+  /* links to the parts of the earlier one-page site lead to the page where that part is now */
+  if (document.body.classList.contains('home')) {
+    const hu = document.documentElement.lang === 'hu', at = (a, b) => hu ? '/hu/' + a : '/' + b;
+    const work = at('rolam/#munka', 'about/#work'), schools = at('rolam/#egyetemek', 'about/#universities'), talks = at('eloadasok/', 'speaking/');
+    const now = { about: at('rolam/', 'about/'), research: at('kutatas/', 'research/'), pubs: at('kutatas/#tanulmanyok', 'research/#papers'), analyses: at('kutatas/#elemzesek', 'research/#analyses'), experience: work,
+      education: schools, schools, pins: at('rolam/#terkep', 'about/#map'), speaking: talks, stage: talks, speak: talks, press: talks, awards: at('rolam/#dijak', 'about/#awards'), civic: at('rolam/#kozelet', 'about/#civic'), ...(hu && { contact: '#kapcsolat' }) };
+    const move = () => { const key = location.hash.slice(1), to = Object.prototype.hasOwnProperty.call(now, key) && now[key]; if (to) location.replace(to); };
+    addEventListener('hashchange', move); move();
+  }
   /* e-mail: put together at runtime, as on the live site, so the served files never hold the address */
   const addr = ['ko', 'vacs', '.marc', 'ell', '99'].join('') + String.fromCharCode(64) + ['gm', 'ail', '.', 'com'].join('');
   /* a mail link does nothing on a computer without a mail program, so every click also shows the address, a copy button and Gmail */

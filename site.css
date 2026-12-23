@@ -356,7 +356,7 @@ blockquote{font:400 clamp(32px,3.35vw,54px)/1.1 var(--voice);text-wrap:pretty}
 }
 /* the detailed map: heading and key stand above the small panel, Europe beside them */
 @media(min-width:700px){
-  #terkep,#map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);gap:34px clamp(20px,3vw,44px)}
+  .about #terkep,.about #map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);gap:34px clamp(20px,3vw,44px)}
   .maphead{display:block;margin:0}
   .maphead .key{margin-top:22px;flex-direction:column}
   .maps{display:contents}
@@ -372,7 +372,7 @@ blockquote{font:400 clamp(32px,3.35vw,54px)/1.1 var(--voice);text-wrap:pretty}
   .cols:not(.two) :is(h2,h3)+p{margin-top:.15em}
   .frame{aspect-ratio:4/5}
   .whois,.about .mast{align-items:start}
-  #terkep,#map{grid-template-columns:1fr 1.2fr}
+  .about #terkep,.about #map{grid-template-columns:1fr 1.2fr}
   .maps .panel:last-child{grid-area:2/1/3/3}
 }
 /* a phone held sideways, a low tablet, a zoomed laptop: words on the left, photo on the right, as on a wide screen */
@@ -397,7 +397,7 @@ blockquote{font:400 clamp(32px,3.35vw,54px)/1.1 var(--voice);text-wrap:pretty}
   .mast .btn{padding:0 18px}
 }
 @media(max-width:699px){.cut img{transform-origin:88% 57%}}
-@media(max-width:359px){.bar{column-gap:12px}.bar .who{white-space:nowrap;font-size:21px}.off{display:none}}
+@media(max-width:359px){.bar{column-gap:12px}.bar .who{white-space:nowrap;font-size:21px}.off{display:none}.way{margin-left:-156%}.stop{font-size:13px}}
 /* years stand at the right edge in every list, on phones too */
 .less{gap:22px 56px}
 .less li{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
